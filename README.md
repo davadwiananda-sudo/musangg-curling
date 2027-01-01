@@ -4,9 +4,16 @@
 [![rank](https://make.fun/badge/best-curling-game-20261228-2125/davadwiananda-sudo/musangg-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
 [![reward](https://make.fun/badge/best-curling-game-20261228-2125/davadwiananda-sudo/musangg-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
 
-A complete curling match in the browser: four ends against Frostbyte, the AI skip.
-Draw to the button, guard your counting stone, or take theirs out — then sweep to
-make your stone run farther and hold its line.
+A whole curling match in one browser tab: four ends against Frostbyte, the
+house skip who guards a lead, draws behind cover, and removes your shot
+stone when you dare to sit on the button.
+
+The ice behaves like ice. A stone leaves the hack fast and straight, then
+the handle spin bends it sideways as it slows — about half a metre of curl
+on a draw. Sweeping warms the path so the stone runs farther and holds its
+line, and brushing one side nudges it that way. Hits are elastic: a square
+takeout stops your stone dead and sends theirs out the back, a thin one
+rolls both into new trouble.
 
 ## Play
 
@@ -15,40 +22,51 @@ node serve.ts
 # open http://localhost:8080
 ```
 
-Or serve the `game/` folder with any static HTTP server. No build step, no network
-requests, no external assets.
+Any static server over the `game/` folder works too. There is no build
+step, no library, and no network request: five small ES modules and a
+canvas.
 
 ## Controls
 
-- **Mouse** aims; the dashed line previews the curling path.
-- **Hold mouse or SPACE** to charge power, **release** to throw.
-- **A / D** sets the handle (curl left / right); arrow keys fine-tune the aim.
-- While your stone slides, **hold mouse or SPACE to sweep**: sweeping cuts friction
-  so the stone travels farther, and brushing to one side nudges its line.
+- **Mouse** aims. The dotted line is not decoration — it is the same
+  physics simulation the stone will obey, ghost ring and all.
+- **Q / E** choose the handle: out-turn curls left, in-turn curls right.
+  Arrow keys nudge the line.
+- **Hold SPACE** (or the mouse) to charge the weight from guard to peel,
+  **release** to deliver.
+- While your stone runs, **hold SPACE to sweep**. Move the mouse to brush
+  one side of the path and steer it.
+- `?demo=1` stages a mid-match house; `?seed=N` replays Frostbyte's
+  decisions deterministically.
 
-## Rules implemented
+## The match
 
-- 4 ends, 4 stones per team per end, alternating deliveries, hammer to the team
-  that did not score (blank ends keep the hammer).
-- Real sheet proportions: hog line (stones stopping short are removed), back line,
-  12-foot house with rings and button.
-- Physics: sliding friction, curl that grows as the stone slows, sweeping, and
-  elastic stone-on-stone collisions for takeouts and raises.
-- Standard scoring: only the closest team scores, one point per stone in the house
-  closer than the opponent's best. Counting stones are ringed in gold.
-- Frostbyte draws, guards a lead, and plays takeouts against your counting stone.
+- Four ends, four stones a team, alternating deliveries, hammer to the
+  team that did not score; a blank end keeps the hammer, a tied match
+  goes to an extra end.
+- Hog-line and back-line rules remove stones that stop short or slide
+  through. Only the team holding shot stone scores, one point per stone
+  in the house closer than the opponent's best; counting stones wear a
+  gold ring, and the house inset in the corner settles centimetre calls.
+- Frostbyte reads the house: takeout when you count, centre guard when it
+  leads with stones to spare, draw otherwise — each plan checked against
+  the physics preview, then given human error.
+- Sound is synthesized in the browser: granite clacks scaled by impact,
+  a soft delivery slide, a small chime when you score.
 
 ## Layout
 
-- `game/index.html` — page shell
-- `game/src/config.js` — sheet geometry and tuning
-- `game/src/physics.js` — friction, curl, sweeping, collisions, scoring
-- `game/src/ai.js` — Frostbyte's shot selection
-- `game/src/render.js` — canvas rendering, HUD, house cam
-- `game/src/main.js` — match flow, input, synthesized sound, screenshot scenes
-- `main.ts` — hands the entry in (copies `game/` + `screenshots/`, writes the dossier)
+- `game/index.html` — page shell and screen-reader commentary line
+- `game/src/config.js` — sheet geometry, ice constants, team colours
+- `game/src/physics.js` — friction, curl, sweeping, collisions, scoring,
+  and the path preview the aim and the AI share
+- `game/src/ai.js` — Frostbyte's shot selection and aiming
+- `game/src/render.js` — sheet, stones, brush, HUD, house inset, cards
+- `game/src/main.js` — match flow, input, synthesized sound
+- `main.ts` — hands the entry in: copies `game/` and `screenshots/` to
+  the output and writes the dossier with the vendored kit library
 - `vendor/makefun-game.ts` — the make.fun kit library, unchanged
-- `screenshots/` — real captures (`?shot=start|play|end&seed=1`)
+- `screenshots/` — captures from a real browser
 
 Entered for make.fun's "Make the best curling game" bounty.
 
